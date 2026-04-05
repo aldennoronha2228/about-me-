@@ -19,13 +19,7 @@ camera.position.setX(-3);
 
 renderer.render(scene, camera);
 
-// Torus
-
-const geometry = new THREE.TorusGeometry(10, 3, 16, 100);
-const material = new THREE.MeshStandardMaterial({ color: 0xff6347 });
-const torus = new THREE.Mesh(geometry, material);
-
-scene.add(torus);
+// Ring removed as requested
 
 // Lights
 
@@ -44,43 +38,72 @@ scene.add(pointLight, ambientLight);
 // const controls = new OrbitControls(camera, renderer.domElement);
 
 function addStar() {
-  const geometry = new THREE.SphereGeometry(0.25, 24, 24);
-  const material = new THREE.MeshStandardMaterial({ color: 0xffffff });
+  // Make stars tiny and realistic, rather than large cartoony spheres
+  const geometry = new THREE.SphereGeometry(0.05, 8, 8); // Much smaller
+  const material = new THREE.MeshBasicMaterial({ color: 0xffffff });
   const star = new THREE.Mesh(geometry, material);
 
   const [x, y, z] = Array(3)
     .fill()
-    .map(() => THREE.MathUtils.randFloatSpread(100));
+    .map(() => THREE.MathUtils.randFloatSpread(200)); // Spread them out further
 
   star.position.set(x, y, z);
   scene.add(star);
 }
 
-Array(200).fill().forEach(addStar);
+// Add way more stars for an actual deep space look
+Array(600).fill().forEach(addStar);
 
 // Background
 
-const spaceTexture = new THREE.TextureLoader().load('space.jpg');
+// Using the newly added video element to create an animated space background
+const video = document.getElementById('bgVideo');
+const spaceTexture = new THREE.VideoTexture(video); 
+spaceTexture.colorSpace = THREE.SRGBColorSpace;
 scene.background = spaceTexture;
 
 // Avatar
 
-const jeffTexture = new THREE.TextureLoader().load('jeff.png');
+const aldenTexture = new THREE.TextureLoader().load('alden.jpg');
 
-const jeff = new THREE.Mesh(new THREE.BoxGeometry(3, 3, 3), new THREE.MeshBasicMaterial({ map: jeffTexture }));
+// Materials for a premium 3D portrait card
+const sideMaterial = new THREE.MeshStandardMaterial({ 
+    color: 0xffffff, 
+    metalness: 0.8,
+    roughness: 0.2
+});
+const faceMaterial = new THREE.MeshBasicMaterial({ map: aldenTexture });
 
-scene.add(jeff);
+const aldenMaterials = [
+    sideMaterial, // right
+    sideMaterial, // left
+    sideMaterial, // top
+    sideMaterial, // bottom
+    faceMaterial, // front
+    faceMaterial  // back
+];
+
+const alden = new THREE.Mesh(new THREE.BoxGeometry(3, 4, 0.2), aldenMaterials);
+
+// Add a sleek glowing frame around the portrait
+const frameGeometry = new THREE.BoxGeometry(3.15, 4.15, 0.1);
+const frameMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff }); // White frame
+const frame = new THREE.Mesh(frameGeometry, frameMaterial);
+frame.position.z = -0.05; // Position it slightly behind the front face
+alden.add(frame);
+
+scene.add(alden);
 
 // Moon
 
-const moonTexture = new THREE.TextureLoader().load('moon.jpg');
-const normalTexture = new THREE.TextureLoader().load('normal.jpg');
+const moonVideoEl = document.getElementById('moonVideo');
+const moonVideoTexture = new THREE.VideoTexture(moonVideoEl);
+moonVideoTexture.colorSpace = THREE.SRGBColorSpace;
 
 const moon = new THREE.Mesh(
   new THREE.SphereGeometry(3, 32, 32),
   new THREE.MeshStandardMaterial({
-    map: moonTexture,
-    normalMap: normalTexture,
+    map: moonVideoTexture,
   })
 );
 
@@ -89,8 +112,8 @@ scene.add(moon);
 moon.position.z = 30;
 moon.position.setX(-10);
 
-jeff.position.z = -5;
-jeff.position.x = 2;
+alden.position.z = -5;
+alden.position.x = 2;
 
 // Scroll Animation
 
@@ -99,9 +122,6 @@ function moveCamera() {
   moon.rotation.x += 0.05;
   moon.rotation.y += 0.075;
   moon.rotation.z += 0.05;
-
-  jeff.rotation.y += 0.01;
-  jeff.rotation.z += 0.01;
 
   camera.position.z = t * -0.01;
   camera.position.x = t * -0.0002;
@@ -115,10 +135,6 @@ moveCamera();
 
 function animate() {
   requestAnimationFrame(animate);
-
-  torus.rotation.x += 0.01;
-  torus.rotation.y += 0.005;
-  torus.rotation.z += 0.01;
 
   moon.rotation.x += 0.005;
 

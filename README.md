@@ -1,12 +1,27 @@
-# Scrollable 3D Animation with Three.js
+# Alden Noronha's 3D Portfolio
 
-- Watch the [full tutorial](https://youtu.be/Q7AOvWpIVHU) on YouTube
-- [Scrollable Three.js Animation](https://fireship.io/snippets/threejs-scrollbar-animation) Snippet
+A highly immersive, interactive 3D web developer portfolio built with [Three.js](https://threejs.org/) and Vite.
 
-## Usage
+## Features
+- **Dynamic 3D Environment**: Endless, realistic deep-space background complete with 600 perfectly placed stars.
+- **Cinematic Experience**: Embedded high-resolution videos dynamically mapped as Three.js texturing (VideoTexture) across the background and main celestial objects.
+- **Floating 3D Portrait**: A custom CSS glassmorphism and Three.js 3D profile card styling.
+- **Scroll-Linked Animations**: The entire 3D scene rotates and travels flawlessly alongside user page-scrolling action.
+- **Minimalist Aesthetic**: Professional, top-tier monochromatic UI overlays emphasizing maximum readability and aesthetics over distraction.
 
-```
-git clone <this-repo>
-npm install
-npm run dev
-```
+## Running Locally
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+2. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+3. Open `http://localhost:5173` to view it in the browser.
+
+---
+*Created by Alden Noronha*
